@@ -28,7 +28,7 @@
 如果你是豆包或其它 Agent 用户，可以直接把下面这段提示词发给它，让它一键完成补丁安装：
 
 ```text
-请把这个仓库里的反和谐补丁安装到本机大脚客户端(bigfoot)。仓库地址是：https://github.com/Keetine/cnwow_patcher_for_bigfoot，读取说明后开始安装。
+请把这个仓库里的反和谐补丁安装到本机大脚客户端(bigfoot)。仓库地址是：https://github.com/Keetine/cnwow_patcher_for_bigfoot，读取说明后开始安装（确保安装成功即可，无需虚拟桌面验证）。
 ```
 
 
