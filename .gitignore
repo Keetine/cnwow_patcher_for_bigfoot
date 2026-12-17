@@ -1,0 +1,7 @@
+/target/
+/dist/
+/temp/
+/node_modules/
+*.zip
+*.html.bak
+package-lock.json

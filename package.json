@@ -1,0 +1,12 @@
+{
+  "name": "cnwow-patcher-for-bigfoot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "大脚反和谐补丁；仅测试依赖 jsdom。",
+  "scripts": {
+    "test": "node --test tests/ui.test.mjs tests/transport.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^30.0.1"
+  }
+}
