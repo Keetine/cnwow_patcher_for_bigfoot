@@ -13,6 +13,14 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Read the patch version from Cargo.toml [package].version for the zip name.
+$CargoToml = Join-Path $PSScriptRoot 'Cargo.toml'
+if (!(Test-Path -LiteralPath $CargoToml -PathType Leaf)) { throw "Cargo.toml not found: $CargoToml" }
+$manifest = Get-Content -LiteralPath $CargoToml -Raw
+if ($manifest -notmatch '(?ms)^\[package\]\s*\r?\n(?:(?!^\[).*\r?\n)*?\s*version\s*=\s*"([^"]+)"') {
+    throw 'Could not read [package].version from Cargo.toml.'
+}
+$version = $Matches[1]
 $ApiReleases = 'https://api.github.com/repos/adavak/CNWoW_Patcher/releases'
 $CliAssetPattern = '^CNWoW_Patcher_CLI-.+\.zip$'
 $CliExeName = 'CN-WoW Patcher CLI.exe'
@@ -23,7 +31,7 @@ if (!$Destination) {
 }
 $Destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 $stage = Join-Path $Destination 'cnwow-patch'
-$zip = "$stage.zip"
+$zip = Join-Path $Destination "cnwow-patch-$version.zip"
 if ((Test-Path -LiteralPath $stage) -or (Test-Path -LiteralPath $zip)) {
     throw "Choose a new -Destination. Output already exists."
 }
