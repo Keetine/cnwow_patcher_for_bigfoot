@@ -43,7 +43,7 @@ if ($ToolPath) {
     $ToolPath = (Resolve-Path -LiteralPath $ToolPath).Path
 } elseif ($Offline) {
     # Local-only fallback: use a CLI exe already extracted beside this repo.
-    foreach ($name in "CNWoW_Patcher_CLI-1.39.0/$CliExeName","build/$CliExeName",$CliExeName) {
+    foreach ($name in "CNWoW_Patcher_CLI-1.41.0/$CliExeName","build/$CliExeName",$CliExeName) {
         $candidate = Join-Path $UpstreamDir $name
         if (Test-Path -LiteralPath $candidate -PathType Leaf) { $ToolPath = $candidate; break }
     }
