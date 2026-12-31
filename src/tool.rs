@@ -10,10 +10,10 @@ use std::{
 };
 
 mod selected {
-    // Upstream CN-WoW Patcher CLI v1.41.0 (headless); it takes no arguments.
+    // Upstream CN-WoW Patcher CLI v1.47.0 (headless); it takes no arguments.
     pub const FILE: &str = "cnwow.exe";
     pub const ARGS: &[&str] = &[];
-    pub const HASH: &str = "61cf16a1fa4de92d78a328854d520b9425f65c6613b43c2c3adc5646a129ed71";
+    pub const HASH: &str = "fce1fa36539a3694a1b7d55756a96439035f071f470224f8db63d68961a23e5f";
     pub fn options() -> serde_json::Value {
         serde_json::json!({
             "id":"cnwow", "name":"反和谐", "icon":"☠",
